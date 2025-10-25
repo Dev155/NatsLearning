@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SSE Demo</title></head>
+<body>
+  <h1>SSE Demo</h1>
+  <div id="log"></div>
+  <script>
+    const log = msg => {
+      const el = document.getElementById('log');
+      el.innerHTML += msg + '<br>';
+    };
+
+    const es = new EventSource('http://localhost:8080/events');
+
+    es.onopen = () => log('connected');
+    es.onerror = (e) => log('error or reconnecting');
+
+    es.onmessage = (ev) => {
+      // default 'message' event contains ev.data
+      log('message: ' + ev.data);
+      // if server sends id, browser updates last-event-id
+    };
+
+    // listen to a custom event named "notice"
+    es.addEventListener('notice', (ev) => {
+      log('notice: ' + ev.data);
+    });
+  </script>
+</body>
+</html>
